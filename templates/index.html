@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Select Difficulty{% endblock %}
+
+{% block content %}
+
+<h2>Number Guessing Game</h2>
+
+<p>Easy: 1–10 (10 chances)</p>
+<p>Medium: 1–50 (5 chances)</p>
+<p>Hard: 1–100 (3 chances)</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="number" name="diff" min="1" max="3" placeholder="Enter 1, 2 or 3" required>
+    <button type="submit">Start Game</button>
+</form>
+
+{% endblock %}

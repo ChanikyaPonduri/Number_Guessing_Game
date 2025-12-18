@@ -1,0 +1,11 @@
+asgiref==3.9.1
+cffi==2.0.0
+cryptography==46.0.3
+decouple==0.0.7
+Django==6.0
+djangorestframework==3.16.1
+pycparser==2.23
+python-decouple==3.8
+sqlparse==0.5.3
+tzdata==2025.2
+whitenoise==6.11.0

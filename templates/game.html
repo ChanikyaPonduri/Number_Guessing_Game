@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Game{% endblock %}
+
+{% block content %}
+
+<h3>Guess a number between 1 and {{ max_range }}</h3>
+<h4>Remaining Chances: {{ remaining }}</h4>
+
+<p class="message">{{ message }}</p>
+
+{% if remaining > 0 %}
+<form method="POST" action="{% url 'game' %}">
+    {% csrf_token %}
+
+    <input type="number" name="guess" min = "1" max="{{ max_range }}" required>
+
+    <input type="hidden" name="diff" value="{{ diff }}">
+    <input type="hidden" name="number" value="{{ number }}">
+    <input type="hidden" name="remaining" value="{{ remaining }}">
+
+    <button type="submit">Guess</button>
+</form>
+{% else %}
+<a href="{% url 'index' %}">Restart Game</a>
+{% endif %}
+
+{% endblock %}
